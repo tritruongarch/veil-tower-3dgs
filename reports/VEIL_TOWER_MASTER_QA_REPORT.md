@@ -48,3 +48,18 @@ Not exercised headless: real-GPU FPS/look, WASD key-simulated fly, fullscreen to
 - Fly bounds: |x| ≤ 3.0, y −3.0…3.0, z −6.5…0.8, min tower clearance from pivot 1.2.
 - No hybrid skybox (sky PSNR 42.074 dB); full 3DGS sky rendered natively.
 - 100% free open-source toolchain; zero paid services, zero cloud GPU credits for Phase E/F/G.
+
+## Gate 07 — live verification (GitHub Pages, 4 Dec 2026)
+
+Live: https://tritruongarch.github.io/veil-tower-3dgs/ (repo tritruongarch/veil-tower-3dgs, Pages main/root, HTTPS enforced). Measured headless Chromium (SwiftShader software rendering) via CDP + curl; real-GPU FPS/look still NOT TESTED.
+
+- G7-1 Live URL: HTTP 200 — PASS.
+- G7-2 Downloaded bytes: `splats/veil_tower.sog` decoded 15,743,226 bytes, SHA-256 `bb52ff2a66d43f455eccc894fdc7599824c0efb9a2211480f038973b791038d8`, byte-identical to local SOG. GitHub Pages serves gzip: SOG wire 15,731,522 bytes (curl Content-Length) / 15,740,516 CDP encodedDataLength incl. headers. Total runtime decoded 18,649,350 bytes vs 25,000,000 budget — PASS. Live wire total measured in browser: 16,506,567 bytes (5 resources fetched: index, viewer.css, viewer.js, playcanvas.min.mjs, veil_tower.sog; config JSONs are published but not fetched by the page at runtime).
+- G7-3 Failed requests: 0 (no 404/403/500). MIME: index text/html; viewer.css text/css; viewer.js application/javascript; playcanvas.min.mjs text/javascript; veil_tower.sog application/octet-stream; hero_camera.json + camera_clamps.json application/json (curl-verified 200). All gzip-encoded — PASS.
+- G7-4 Console errors: 0; uncaught exceptions: 0 — PASS.
+- G7-5 Hero boot: exact V00 (mode hero, yaw 0, pitch 0, radius 3.9908), state unchanged after screenshot wait (no auto-orbit); eye-checked live screenshot: crown F01 unclipped, fibrous podium F06 crisp, wet-road reflections F15 intact — PASS.
+- G7-6 Clamps enforced live: request yaw 20/pitch 10/r 99 → 15/6/4.79; request −20/−10/0.1 → −15/−6/1.8. Orbit +12° silhouette holds, no voids, expected single-image edge streaks at frame edges. Fly mode enters with bounded position; Reset restores exact hero state (yaw 0/pitch 0/r 3.9908). Fullscreen button present, document.fullscreenEnabled true, requestFullscreen wired (not exercised headless) — PASS (fullscreen toggle itself NOT TESTED headless).
+- G7-7 Mobile 390×844 DPR2: full tower crown-to-podium visible, no clipping, UI buttons no overlap; composition sits right-of-center with thin streak bands at extreme top/bottom from widened VFOV (same note as Gate 06) — PASS with note.
+- G7-8 Screenshots saved locally: web/screenshots/gate07_live_desktop_hero.png, gate07_live_orbit.png, gate07_live_mobile.png.
+
+Gate 07 verdict: PASS (headless). NOT TESTED: real-GPU FPS/look on owner's device, WASD key-simulated fly, fullscreen toggle exercised. This Gate 07 section was appended to the local report copy only; committing it to the repo awaits a browser upload if owner/Neon want it published.
