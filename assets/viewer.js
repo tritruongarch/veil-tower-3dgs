@@ -49,7 +49,7 @@ window.addEventListener('resize', applyFov);
 
 // --- state ---
 let mode = 'hero';
-let yaw = 0, pitch = 0, radius = HERO.radius;
+let yaw = 0, pitch = 0, radius = HERO.radius, pivotY = 0;
 const flyPos = new pc.Vec3(0, 0, 0);
 let flyYaw = 0, flyPitch = 0;
 const keys = {};
@@ -62,13 +62,14 @@ function placeCamera() {
     camera.setEulerAngles(flyPitch, flyYaw, 0);
   } else {
     const yr = yaw * Math.PI / 180, pr = pitch * Math.PI / 180;
+    const pivot = new pc.Vec3(HERO.pivot.x, pivotY, HERO.pivot.z);
     const pos = new pc.Vec3(
-      HERO.pivot.x + radius * Math.sin(yr) * Math.cos(pr),
-      HERO.pivot.y + radius * Math.sin(pr),
-      HERO.pivot.z + radius * Math.cos(yr) * Math.cos(pr)
+      pivot.x + radius * Math.sin(yr) * Math.cos(pr),
+      pivot.y + radius * Math.sin(pr),
+      pivot.z + radius * Math.cos(yr) * Math.cos(pr)
     );
     camera.setPosition(pos);
-    camera.lookAt(HERO.pivot);
+    camera.lookAt(pivot);
   }
   document.getElementById('angles').textContent =
     mode === 'orbit' ? `yaw ${yaw.toFixed(1)}° · pitch ${pitch.toFixed(1)}° · r ${radius.toFixed(2)}` :
@@ -76,7 +77,7 @@ function placeCamera() {
 }
 
 function resetCamera() {
-  yaw = 0; pitch = 0; radius = HERO.radius;
+  yaw = 0; pitch = 0; radius = HERO.radius; pivotY = 0;
   flyPos.set(0, 0, 0); flyYaw = 0; flyPitch = 0;
   placeCamera();
 }
@@ -84,7 +85,7 @@ function resetCamera() {
 function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-  if (m === 'hero') { yaw = 0; pitch = 0; radius = HERO.radius; }
+  if (m === 'hero') { yaw = 0; pitch = 0; radius = HERO.radius; pivotY = 0; }
   if (m === 'fly') { flyPos.copy(camera.getPosition()); flyYaw = yaw; flyPitch = -pitch; }
   placeCamera();
 }
@@ -179,4 +180,4 @@ resetCamera();
 app.start();
 
 // test hooks for Gate 06 verification
-window.__veil = { setMode, resetCamera, placeCamera, getState: () => ({ mode, yaw, pitch, radius, flyPos: [flyPos.x, flyPos.y, flyPos.z] }), setOrbit: (y, p, r) => { mode = 'orbit'; yaw = clamp(y, -CLAMPS.yawHard, CLAMPS.yawHard); pitch = clamp(p, -CLAMPS.pitch, CLAMPS.pitch); if (r) radius = clamp(r, CLAMPS.radiusMin, CLAMPS.radiusMax); placeCamera(); } };
+window.__veil = { setMode, resetCamera, placeCamera, getState: () => ({ mode, yaw, pitch, radius, pivotY, flyPos: [flyPos.x, flyPos.y, flyPos.z] }), setOrbit: (y, p, r) => { mode = 'orbit'; yaw = clamp(y, -CLAMPS.yawHard, CLAMPS.yawHard); pitch = clamp(p, -CLAMPS.pitch, CLAMPS.pitch); if (r) radius = clamp(r, CLAMPS.radiusMin, CLAMPS.radiusMax); placeCamera(); }, setPose: (y, p, r, py) => { mode = 'orbit'; yaw = clamp(y, -CLAMPS.yawHard, CLAMPS.yawHard); pitch = clamp(p, -CLAMPS.pitch, CLAMPS.pitch); radius = clamp(r, CLAMPS.radiusMin, CLAMPS.radiusMax); pivotY = clamp(py, -0.45, 0.55); placeCamera(); } };
