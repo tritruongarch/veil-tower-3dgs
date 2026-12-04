@@ -1,0 +1,14 @@
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0e14;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8ecf4}
+#app{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b0e14;z-index:20}
+#loading-bar-wrap{width:min(320px,70vw);height:6px;border-radius:3px;background:#232a3a;overflow:hidden}
+#loading-bar{height:100%;width:0%;background:#d8a24a;transition:width .15s}
+#loading-text{font-size:14px;letter-spacing:.04em;color:#c6cede}
+#ui{position:fixed;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;z-index:10;pointer-events:none}
+#modes,#actions{display:flex;gap:6px;pointer-events:auto}
+button{background:rgba(13,17,26,.72);color:#e8ecf4;border:1px solid rgba(216,162,74,.45);border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+button:hover{border-color:#d8a24a}
+button.active{background:#d8a24a;color:#14100a;font-weight:600}
+#info{position:fixed;left:14px;bottom:12px;z-index:10;font-size:12px;color:#c6cede;background:rgba(13,17,26,.6);padding:6px 10px;border-radius:8px;pointer-events:none}
+#angles{position:fixed;right:14px;bottom:12px;z-index:10;font-size:12px;color:#c6cede;background:rgba(13,17,26,.6);padding:6px 10px;border-radius:8px;pointer-events:none;min-height:14px}
+@media (max-width:600px){button{padding:7px 10px;font-size:13px}#info{font-size:11px;max-width:62vw}}
