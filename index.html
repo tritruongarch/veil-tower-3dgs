@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veil Tower — 3DGS Viewer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/viewer.css">
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="loading"><div id="loading-bar-wrap"><div id="loading-bar"></div></div><div id="loading-text">Loading Veil Tower… 0%</div></div>
+<div id="ui">
+  <div id="modes">
+    <button data-mode="hero" class="active">Hero</button>
+    <button data-mode="orbit">Orbit</button>
+    <button data-mode="fly">Fly</button>
+  </div>
+  <div id="actions">
+    <button id="reset">Reset Camera</button>
+    <button id="fullscreen">Fullscreen</button>
+  </div>
+</div>
+<div id="info">Veil Tower 3DGS · <span id="info-gaussians">1,243,057</span> Gaussians · SH<span id="info-sh">3</span> · Hero lock 1143×2055</div>
+<div id="angles"></div>
+<script type="module" src="assets/viewer.js"></script>
+</body>
+</html>
