@@ -1,0 +1,13 @@
+{
+  "project": "VEIL_TOWER_3DGS",
+  "orbit_pivot_world_opengl": [0.0, 0.0, -3.9908],
+  "hero_radius": 3.9908,
+  "yaw_core_deg": 12,
+  "yaw_hard_max_deg": 15,
+  "pitch_max_deg": 6,
+  "radius_min": 1.8,
+  "radius_max": 4.79,
+  "radius_max_basis": "1.20x hero radius: silhouette scales to 0.833x hero framing, guaranteeing >=2% frame-edge margin at max zoom-out",
+  "fly_bounds": {"x_abs_max": 3.0, "y_min": -3.0, "y_max": 3.0, "z_min": -6.5, "z_max": 0.8, "min_tower_clearance_from_pivot": 1.2},
+  "note": "Hard yaw clamp 15deg strictly blocks the +-20deg single-image edge-streak zone (Neon master prompt Phase F)."
+}
