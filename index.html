@@ -4,25 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veil Tower — 3DGS Viewer</title>
+<meta name="description" content="Veil Tower 3D Gaussian Splatting viewer — 1,243,057 Gaussians, SH3, 150-second cinematic tour.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/viewer.css">
 </head>
 <body>
-<canvas id="app"></canvas>
-<div id="loading"><div id="loading-bar-wrap"><div id="loading-bar"></div></div><div id="loading-text">Loading Veil Tower… 0%</div></div>
-<div id="ui">
-  <div id="modes">
-    <button data-mode="hero" class="active">Hero</button>
-    <button data-mode="orbit">Orbit</button>
-    <button data-mode="fly">Fly</button>
-  </div>
-  <div id="actions">
-    <button id="reset">Reset Camera</button>
-    <button id="fullscreen">Fullscreen</button>
-  </div>
+<canvas id="app" aria-label="Veil Tower 3D Gaussian Splatting view"></canvas>
+<div id="loading" role="status"><div id="loading-bar-wrap"><div id="loading-bar"></div></div><div id="loading-text">Loading Veil Tower… 0%</div></div>
+<div id="fallback" hidden role="alert">
+  <h1>Veil Tower</h1>
+  <p class="fb-msg">WebGL rendering is unavailable.</p>
+  <button id="fallback-retry">Retry</button>
 </div>
-<div id="info">Veil Tower 3DGS · <span id="info-gaussians">1,243,057</span> Gaussians · SH<span id="info-sh">3</span> · Hero lock 1143×2055</div>
-<div id="angles"></div>
+<div id="hud">
+  <div id="ui">
+    <div id="modes" role="toolbar" aria-label="Camera mode">
+      <button data-mode="hero" class="active" aria-pressed="true">Hero</button>
+      <button data-mode="orbit" aria-pressed="false">Orbit</button>
+      <button data-mode="fly" aria-pressed="false">Fly</button>
+    </div>
+    <div id="actions">
+      <button id="reset">Reset Camera</button>
+      <button id="fullscreen">Fullscreen</button>
+    </div>
+  </div>
+  <div id="info">Veil Tower 3DGS · <span id="info-gaussians">1,243,057</span> Gaussians · SH<span id="info-sh">3</span> · Hero lock 1143×2055</div>
+  <div id="angles" aria-hidden="true"></div>
+</div>
 <script type="module" src="assets/viewer.js"></script>
 <script type="module" src="assets/cinema.js"></script>
 </body>
